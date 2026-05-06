@@ -11,7 +11,7 @@ use Laravel\Sanctum\HasApiTokens;
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable,HasApiTokens;
+    use HasFactory, Notifiable, HasApiTokens;
 
     /**
      * The attributes that are mass assignable.
@@ -60,9 +60,9 @@ class User extends Authenticatable
         return $this->belongsTo(Role::class);
     }
 
-    public function conversations()
+    public function supervisedConversations()
     {
-        return $this->hasMany(conversation::class);
+        return $this->hasMany(ConversationSupervisors::class);
     }
 
     public function messages()
@@ -83,5 +83,10 @@ class User extends Authenticatable
     public function reports()
     {
         return $this->hasMany(report::class);
+    }
+
+    public function privateConversations()
+    {
+        return $this->belongsToMany(ConversationPrivate::class, 'conversation_members_privates', 'user_id', 'conversation_id');
     }
 }

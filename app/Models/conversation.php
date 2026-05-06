@@ -11,18 +11,18 @@ use App\Models\space;
 class conversation extends Model
 {
     protected $fillable = [
+        "description",
         "name",
-        "supervisor_id",
     ];
 
-    public function supervisor()
+    public function supervisors()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsToMany(User::class, 'conversation_supervisors');
     }
 
-    public function members()
+    public function users()
     {
-        return $this->hasMany(conversationmembers::class);
+        return $this->belongsToMany(User::class, 'conversationmembers');
     }
 
     public function messages()
@@ -30,7 +30,7 @@ class conversation extends Model
         return $this->hasMany(message::class);
     }
 
-    public function space()
+    public function spaces()
     {
         return $this->hasMany(space::class);
     }

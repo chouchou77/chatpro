@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('demand_create_spaces', function (Blueprint $table) {
             $table->id();
             $table->foreignId("user_id")->constrained("users")->cascadeOnDelete();
+            $table->foreignId("conversation_id")->constrained("conversations")->cascadeOnDelete();
             $table->string('name');
             $table->text('description')->nullable();
             $table->enum('status', ['pending', 'approved', 'rejected'])->default('pending');

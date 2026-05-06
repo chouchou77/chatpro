@@ -16,7 +16,7 @@ class RoleSeeder extends Seeder
         $roles = [
             [
                 "id" => 1,
-                "name" => "waiting",
+                "name" => "pending",
             ],
             [
                 "id" => 2,

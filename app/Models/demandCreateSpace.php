@@ -9,6 +9,7 @@ class demandCreateSpace extends Model
 {
     protected $fillable = [
         "user_id",
+        "conversation_id",
         "name",
         "description",
     ];

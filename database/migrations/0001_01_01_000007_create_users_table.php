@@ -22,7 +22,7 @@ return new class extends Migration
             $table->string('picture')->nullable();
             $table->string('code')->nullable();
             $table->string('bantime')->nullable();
-            $table->foreignId('role_id')->constrained('roles')->cascadeOnDelete()->default(1);
+            $table->foreignId('role_id')->default(1)->constrained('roles')->cascadeOnDelete();
             $table->boolean("isHaveABadge")->default(false);
             $table->rememberToken();
             $table->timestamps();

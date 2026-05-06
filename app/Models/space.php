@@ -11,11 +11,11 @@ class space extends Model
 {
     protected $fillable = [
         "name",
-        "description",
+        "conversation_id",
     ];
 
 
-    public function conversations()
+    public function conversation()
     {
         return $this->belongsTo(conversation::class);
     }

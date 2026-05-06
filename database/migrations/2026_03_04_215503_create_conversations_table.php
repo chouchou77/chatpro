@@ -14,7 +14,13 @@ return new class extends Migration
         Schema::create('conversations', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->foreignId("supervisor_id")->constrained("users")->cascadeOnDelete();
+            $table->timestamps();
+        });
+
+        Schema::create('conversation_supervisors', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('conversation_id')->constrained('conversations')->cascadeOnDelete();
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->timestamps();
         });
     }
@@ -24,6 +30,7 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::dropIfExists('conversation_supervisors');
         Schema::dropIfExists('conversations');
     }
 };

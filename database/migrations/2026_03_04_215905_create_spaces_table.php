@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('spaces', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('conversation_id')->constrained('conversations')->cascadeOnDelete();
             $table->string("name");
             $table->timestamps();
         });

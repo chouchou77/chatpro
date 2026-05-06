@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->foreignId("conversation_id")->constrained("conversations")->cascadeOnDelete();
             $table->foreignId("user_id")->constrained("users")->cascadeOnDelete();
-            $table->foreignId("space_id")->constrained("spaces")->cascadeOnDelete()->nullable();
+            $table->foreignId("space_id")->nullable()->constrained("spaces")->nullOnDelete();
             $table->string('text')->nullable();
-            $table->enum("type", ["none", "question", "answer", "news",])->default("none");
+            $table->enum("type", ["message", "question", "answer", "news"])->default("message");
             $table->string('file_path')->nullable();
             $table->boolean('is_read')->default(false);
             $table->timestamps();
